@@ -1,0 +1,187 @@
+{
+ "input_rows": 40,
+ "config": {
+  "auto_tier2": false,
+  "similarity_threshold": 0.85
+ },
+ "groups": [
+  {
+   "group_id": "G-0001",
+   "tier": 1,
+   "score": 1.0,
+   "reason": "第一级：统一社会信用代码校验通过且相同 → 自动关联为 update。统一社会信用代码校验通过且相同",
+   "members": [
+    "row:1",
+    "row:2",
+    "row:3"
+   ],
+   "member_indexes": [
+    0,
+    1,
+    2
+   ],
+   "suggested_master": "row:1",
+   "suggested_action": "update",
+   "warnings": [],
+   "tiers_supporting": [
+    1
+   ]
+  },
+  {
+   "group_id": "G-0002",
+   "tier": 1,
+   "score": 1.0,
+   "reason": "第一级：统一社会信用代码校验通过且相同 → 自动关联为 update。信用代码相同但名称 match_key 不同（示例晨光科技发展 vs 示例晨光科技发展控股）",
+   "members": [
+    "row:4",
+    "row:5"
+   ],
+   "member_indexes": [
+    3,
+    4
+   ],
+   "suggested_master": "row:5",
+   "suggested_action": "update",
+   "warnings": [
+    "USCC_NAME_CONFLICT"
+   ],
+   "tiers_supporting": [
+    1
+   ]
+  },
+  {
+   "group_id": "G-0003",
+   "tier": 2,
+   "score": 0.9,
+   "reason": "第二级：名称匹配键相同且至少一方无合法信用代码，需人工确认",
+   "members": [
+    "row:10",
+    "row:12"
+   ],
+   "member_indexes": [
+    9,
+    11
+   ],
+   "suggested_master": "row:10",
+   "suggested_action": "review",
+   "warnings": [
+    "TIER2_AUTO_DISABLED"
+   ],
+   "tiers_supporting": [
+    2
+   ]
+  },
+  {
+   "group_id": "G-0004",
+   "tier": 2,
+   "score": 0.9,
+   "reason": "第二级：名称匹配键相同且至少一方无合法信用代码，需人工确认",
+   "members": [
+    "row:6",
+    "row:7"
+   ],
+   "member_indexes": [
+    5,
+    6
+   ],
+   "suggested_master": "row:6",
+   "suggested_action": "review",
+   "warnings": [
+    "TIER2_AUTO_DISABLED"
+   ],
+   "tiers_supporting": [
+    2
+   ]
+  },
+  {
+   "group_id": "G-0005",
+   "tier": 2,
+   "score": 0.9,
+   "reason": "第二级：名称匹配键相同且至少一方无合法信用代码，需人工确认",
+   "members": [
+    "row:8",
+    "row:9"
+   ],
+   "member_indexes": [
+    7,
+    8
+   ],
+   "suggested_master": "row:8",
+   "suggested_action": "review",
+   "warnings": [
+    "TIER2_AUTO_DISABLED"
+   ],
+   "tiers_supporting": [
+    2
+   ]
+  },
+  {
+   "group_id": "G-0006",
+   "tier": 3,
+   "score": 1.0,
+   "reason": "第三级：名称相似且联系电话/工位号相同，属疑似重复，必须人工裁决，不自动合并（最高相似度 0.857）",
+   "members": [
+    "row:15",
+    "row:16"
+   ],
+   "member_indexes": [
+    14,
+    15
+   ],
+   "suggested_master": "row:15",
+   "suggested_action": "review",
+   "warnings": [
+    "TIER3_MANUAL_ONLY"
+   ],
+   "tiers_supporting": [
+    3
+   ]
+  },
+  {
+   "group_id": "G-0007",
+   "tier": 3,
+   "score": 1.0,
+   "reason": "第三级：名称相似且联系电话/工位号相同，属疑似重复，必须人工裁决，不自动合并（最高相似度 0.857）",
+   "members": [
+    "row:17",
+    "row:18"
+   ],
+   "member_indexes": [
+    16,
+    17
+   ],
+   "suggested_master": "row:17",
+   "suggested_action": "review",
+   "warnings": [
+    "TIER3_MANUAL_ONLY"
+   ],
+   "tiers_supporting": [
+    3
+   ]
+  }
+ ],
+ "tier_counts": {
+  "1": 2,
+  "2": 3,
+  "3": 2
+ },
+ "must_be_ungrouped": [
+  [
+   "row:20",
+   "row:21"
+  ],
+  [
+   "row:22",
+   "row:23"
+  ],
+  [
+   "row:24",
+   "row:25"
+  ]
+ ],
+ "uscc_conflict_rows": [
+  "row:4",
+  "row:5"
+ ],
+ "total_rows_accounted_for": 40
+}

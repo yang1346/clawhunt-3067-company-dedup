@@ -1,0 +1,19 @@
+# cleaning_rules runtime + test requirements (pinned to what was installed
+# and actually tested on this machine, Windows, Python 3.13.15).
+#
+# Install into the project venv:
+#   E:\ClawHunt_Workspace\Environments\venv-clawhunt\Scripts\python.exe -m pip install -r requirements.txt
+#
+# Rationale:
+#   * rapidfuzz  - local fuzzy matching for dedup tier 3 (mandatory).
+#                  C-accelerated; no network, no telemetry.
+#   * pytest     - test runner.
+#   * NO PyYAML  - synonyms.yaml is parsed by the kit's own strict subset
+#                  parser (cleaning_rules/synonyms.py) to keep the offline
+#                  dependency surface minimal.
+#   * NO hypothesis - ticket 3070 asks for hypothesis property tests; that is
+#                  a per-ticket addition, see DELIVERY_NOTES.md. The kit's own
+#                  property behaviour is covered by seeded loop tests.
+
+rapidfuzz==3.14.7
+pytest==9.2.0

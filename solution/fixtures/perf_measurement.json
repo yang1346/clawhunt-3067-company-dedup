@@ -1,0 +1,28 @@
+{
+  "rows": 10000,
+  "dataset": "solution/fixtures/companies_10000.json",
+  "runs": 3,
+  "samples_seconds": [
+    0.3476,
+    0.3468,
+    0.3632
+  ],
+  "elapsed_seconds": 0.3476,
+  "budget_seconds": 30.0,
+  "within_budget": true,
+  "headroom_factor": 86.3,
+  "groups_found": 653,
+  "config": {
+    "auto_tier2": false,
+    "similarity_threshold": 0.85,
+    "auto_tier2_raw": null,
+    "threshold_raw": null,
+    "issues": []
+  },
+  "environment": {
+    "python_version": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64"
+  },
+  "note": "样本为虚构数据；耗时为本机实测中位数，不是生产环境承诺"
+}
