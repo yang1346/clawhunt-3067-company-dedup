@@ -259,5 +259,3 @@ $PY solution/scripts/dedup_cli.py --perf --input solution/fixtures/companies_100
 7. **性能数字只在交付机器上测过**（Windows 11 / Python 3.13.15 / 单线程），未做客户生产环境压力测试，也不承诺 QPS 或并发指标；10 万行量级未测。
 8. **租户隔离依赖输入带 `org_id`**：不带的输入按同一租户处理（这是接口桩场景的默认）。
 9. 本交付不含测试副本；测试在项目源目录 `tests/`，证据为文本（运行记录、测试输出、文件 SHA-256）。
-
-## 测试与证据

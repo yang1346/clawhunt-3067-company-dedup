@@ -198,13 +198,13 @@ $PY -m pytest -q ../tests/test_criteria_04.py
 | 数据集 | `solution/fixtures/companies_10000.json`（10 000 行，`p3067.synth` 生成，全部虚构） |
 | 被测函数 | `find_company_duplicates(rows, config=DedupConfig(auto_tier2=False, similarity_threshold=0.85))` |
 | 计量方式 | `time.perf_counter()` 包住一次完整查重调用；重复 3 次取中位数 |
-| **实测耗时（中位数）** | **实测 0.3486 s** |
-| 3 次样本 | 0.3486 s / 0.3439 s / 0.3522 s（同一台机器重复测量，区间 0.344 s ~ 0.352 s） |
+| **实测耗时（中位数）** | **实测 0.3476 s** |
+| 3 次样本 | 0.348 s / 0.347 s / 0.363 s（同一台机器重复测量）|
 | 原始记录 | `solution/fixtures/perf_measurement.json`（随交付发布，可直接核对） |
 | 预算 | 30 s |
-| 余量 | 约 86 倍（30 s ÷ 0.3486 s） |
+| 余量 | 约 86 倍（30 s ÷ 0.3476 s） |
 | 环境 | Windows 11（AMD64）· Python 3.13.15 · rapidfuzz 3.14.7 |
-| 结果规模 | 653 个疑似重复组 |
+| 结果规模 | 653 个疑似重复组|
 
 复现（见第 3 节第 5 步）：
 
@@ -261,3 +261,7 @@ $PY solution/scripts/dedup_cli.py --perf --input solution/fixtures/companies_100
 9. 本交付不含测试副本；测试在项目源目录 `tests/`，证据为文本（运行记录、测试输出、文件 SHA-256）。
 
 ## 测试与证据
+
+- 测试源码随交付提供在 `tests/`（同一份也留在项目源目录 `Projects/3067/tests/`），已真实执行；每条验收标准对应的测试节点见第 4 节与 `PLAN.md` 第 5 节。
+- 真实执行记录：项目 `evidence/RUNLOG.json`；逐条证据表：`evidence/CRITERIA_EVIDENCE.md`；质量门禁：`evidence/QUALITY_REPORT.md`。
+- 交付树自校验：`SHA256SUMS` 列出交付树内每个文件的 SHA-256（`evidence/MANIFEST.md` 同源）。
